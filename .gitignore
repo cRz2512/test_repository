@@ -1,0 +1,6 @@
+build/
+config/lpr.env
+data/*.jsonl
+data/*.txt
+data/roi.json
+*.log

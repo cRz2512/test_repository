@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Pi LPR Gate</title>
+    <link rel="stylesheet" href="/style.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <h1>Pi LPR Gate</h1>
+        <p id="statusText">Камера: очікування</p>
+      </div>
+      <button id="manualOpen" class="primary">Відкрити</button>
+    </header>
+
+    <main class="layout">
+      <section class="cameraPanel">
+        <div class="videoShell">
+          <img id="stream" src="/snapshot.jpg" alt="Camera snapshot">
+          <canvas id="roiCanvas"></canvas>
+        </div>
+        <div class="toolbar">
+          <button id="roiEdit">ROI</button>
+          <button id="roiSave">Зберегти ROI</button>
+          <button id="roiReset">Скинути</button>
+        </div>
+      </section>
+
+      <aside class="sidePanel">
+        <section class="statsGrid">
+          <div class="metric">
+            <span>Всього</span>
+            <strong id="statTotal">0</strong>
+          </div>
+          <div class="metric">
+            <span>Відкрито</span>
+            <strong id="statOpen">0</strong>
+          </div>
+          <div class="metric">
+            <span>Блок</span>
+            <strong id="statBlock">0</strong>
+          </div>
+          <div class="metric">
+            <span>Невідомі</span>
+            <strong id="statUnknown">0</strong>
+          </div>
+        </section>
+
+        <section class="lists">
+          <div class="tabs">
+            <button data-tab="white" class="active">Whitelist</button>
+            <button data-tab="block">BlockList</button>
+          </div>
+          <form id="plateForm" class="plateForm">
+            <input id="plateInput" autocomplete="off" placeholder="AA1234BB">
+            <button type="submit">Додати</button>
+          </form>
+          <div id="plateList" class="plateList"></div>
+        </section>
+      </aside>
+    </main>
+
+    <section class="events">
+      <h2>Події</h2>
+      <div class="tableWrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Час</th>
+              <th>Номер</th>
+              <th>Довіра</th>
+              <th>Дія</th>
+            </tr>
+          </thead>
+          <tbody id="eventsBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <script src="/app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,16 @@
+[Unit]
+Description=Raspberry Pi LPR Gate Controller
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/pi-lpr
+EnvironmentFile=/opt/pi-lpr/config/lpr.env
+ExecStart=/opt/pi-lpr/build/pi-lpr /opt/pi-lpr/config/lpr.env
+Restart=always
+RestartSec=3
+User=pi
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,15 @@
+[Unit]
+Description=PaddleOCR HTTP Service for Pi LPR
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/usr/local/bin/lprbox
+ExecStart=/usr/local/bin/lprbox/paddleocr-venv/bin/python /usr/local/bin/lprbox/scripts/paddleocr_server.py
+Restart=always
+RestartSec=3
+User=root
+
+[Install]
+WantedBy=multi-user.target
